@@ -1,0 +1,30 @@
+modules:
+  icmp_router:
+    prober: icmp
+    timeout: 3s
+    icmp:
+      preferred_ip_protocol: "ip4"
+      ip_protocol_fallback: false
+
+  icmp_internet:
+    prober: icmp
+    timeout: 5s
+    icmp:
+      preferred_ip_protocol: "ip4"
+      ip_protocol_fallback: false
+
+  # Fallback when ICMP is blocked by container/kernel restrictions.
+  # Enable by changing the `module` label in prometheus/prometheus.yml.
+  tcp_gateway:
+    prober: tcp
+    timeout: 3s
+    tcp:
+      preferred_ip_protocol: "ip4"
+      ip_protocol_fallback: false
+
+  tcp_internet:
+    prober: tcp
+    timeout: 5s
+    tcp:
+      preferred_ip_protocol: "ip4"
+      ip_protocol_fallback: false

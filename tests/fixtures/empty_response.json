@@ -1,0 +1,16 @@
+{
+  "network_type": "",
+  "signalbar": "",
+  "lte_rsrp": "",
+  "lte_rsrq": "",
+  "lte_snr": "",
+  "Z5g_rsrp": "",
+  "Z5g_rsrq": "",
+  "Z5g_SINR": "",
+  "nr5g_pci": "",
+  "nr5g_action_band": "",
+  "wan_active_band": "",
+  "wa_inner_version": "",
+  "user_ip_addr": "",
+  "loginfo": ""
+}

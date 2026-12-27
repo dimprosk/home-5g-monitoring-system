@@ -1,0 +1,16 @@
+# Optional override for environments where the Docker bridge cannot reach the
+# physical router at ROUTER_HOST (common on some WSL2 / Windows setups).
+#
+# Usage: docker compose -f docker-compose.yml -f docker-compose.host-network.yml up -d --build
+#
+# Note: with network_mode: host, the exporter listens on the host's 9802 port
+# directly; `ports:` mappings are ignored by Docker.
+services:
+  zte-exporter:
+    network_mode: host
+    ports: !reset []
+    networks: !reset []
+
+  prometheus:
+    extra_hosts:
+      - "zte-exporter:host-gateway"
