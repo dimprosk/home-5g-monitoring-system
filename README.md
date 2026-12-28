@@ -9,7 +9,7 @@ Local-first, free, self-hosted monitoring for **ZTE MC888A Ultra** (Cosmote Gree
 - **Real signal metrics** (LTE & 5G NR RSRP/RSRQ/SINR, signal bar), connection info labels (network type, LTE/NR bands, hex NR PCI, firmware), and traffic counters/throughput.
 - **Never fabricate values:** missing or gated fields are omitted; last good values are preserved on failures; `zte_up` and `zte_api_errors_total` report health.
 - **Separate gateway vs Internet latency** via Blackbox ICMP to `192.168.1.1` vs `1.1.1.1` / `8.8.8.8`.
-- **Auto-provisioned Grafana dashboard** with sections A–E (signal, connection, traffic, latency, optional speedtest).
+- **Auto-provisioned Grafana dashboard** with sections 0–E (signal, connection, traffic, latency, optional speedtest), color-coded good/moderate/weak/bad thresholds on every chart and an always-visible reference legend — e.g. RSRP `-112 dBm` shows orange (weak), matching the ranges in [docs/metrics-reference.md](docs/metrics-reference.md#dashboard-reference-thresholds).
 - **No hardcoded credentials**, no secrets in logs or metrics.
 
 ## Quick start

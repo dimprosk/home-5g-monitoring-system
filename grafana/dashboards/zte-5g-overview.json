@@ -1,7 +1,7 @@
 {
   "uid": "zte-5g-overview",
   "title": "ZTE MC888A Ultra \u2014 Home 5G Monitoring",
-  "description": "Local-first monitoring of ZTE MC888A Ultra signal, connection, traffic, gateway/Internet latency and optional speedtests.",
+  "description": "Local-first monitoring of ZTE MC888A Ultra signal, connection, traffic, gateway/Internet latency and optional speedtests, with color-coded good/moderate/weak/bad reference thresholds.",
   "tags": [
     "zte",
     "5g",
@@ -10,7 +10,7 @@
   ],
   "timezone": "browser",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "editable": true,
   "graphTooltip": 1,
   "refresh": "5s",
@@ -28,8 +28,8 @@
   "links": [],
   "panels": [
     {
-      "id": 1,
-      "title": "A \u2014 Signal Quality (5G NR & LTE)",
+      "id": 26,
+      "title": "0 \u2014 \u0395\u03cd\u03c1\u03b7 \u03b1\u03bd\u03b1\u03c6\u03bf\u03c1\u03ac\u03c2: \u039a\u03b1\u03bb\u03cc / \u039c\u03ad\u03c4\u03c1\u03b9\u03bf / \u0391\u03b4\u03cd\u03bd\u03b1\u03bc\u03bf / \u039a\u03b1\u03ba\u03cc",
       "type": "row",
       "gridPos": {
         "h": 1,
@@ -41,8 +41,51 @@
       "panels": []
     },
     {
+      "id": 27,
+      "title": "\u03a0\u03bf\u03b9\u03cc\u03c4\u03b7\u03c4\u03b1 \u03c3\u03ae\u03bc\u03b1\u03c4\u03bf\u03c2 (RF)",
+      "type": "text",
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "options": {
+        "content": "| \u039c\u03b5\u03c4\u03c1\u03b9\u03ba\u03ae | \ud83d\udfe2 \u039a\u03b1\u03bb\u03cc | \ud83d\udfe1 \u039c\u03ad\u03c4\u03c1\u03b9\u03bf | \ud83d\udfe0 \u0391\u03b4\u03cd\u03bd\u03b1\u03bc\u03bf | \ud83d\udd34 \u039a\u03b1\u03ba\u03cc |\n|---|---|---|---|---|\n| 5G NR RSRP (dBm) | \u2265 \u221295 | \u2212105 \u2026 \u221295 | \u2212115 \u2026 \u2212105 | < \u2212115 |\n| LTE RSRP (dBm) | \u2265 \u221295 | \u2212105 \u2026 \u221295 | \u2212115 \u2026 \u2212105 | < \u2212115 |\n| 5G RSRQ (dB) | \u2265 \u221210 | \u221215 \u2026 \u221210 | \u221220 \u2026 \u221215 | < \u221220 |\n| LTE RSRQ (dB) | \u2265 \u221210 | \u221215 \u2026 \u221210 | \u221220 \u2026 \u221215 | < \u221220 |\n| 5G SINR (dB) | \u2265 10 | 0 \u2026 10 | \u22125 \u2026 0 | < \u22125 |\n| LTE SNR (dB) | \u2265 10 | 3 \u2026 10 | 0 \u2026 3 | < 0 |\n| Signal Bar (0\u20135) | 4\u20135 | 3 | 2 | 0\u20131 |\n\n**\u03a0.\u03c7. RSRP \u2212112 dBm \u2192 \ud83d\udfe0 \u0391\u03b4\u03cd\u03bd\u03b1\u03bc\u03bf.** \u03a4\u03b1 \u03cc\u03c1\u03b9\u03b1 \u03b5\u03af\u03bd\u03b1\u03b9 \u03b5\u03bd\u03b4\u03b5\u03b9\u03ba\u03c4\u03b9\u03ba\u03ac \u03b5\u03cd\u03c1\u03b7 RF (\u03cc\u03c7\u03b9 \u03b5\u03c0\u03af\u03c3\u03b7\u03bc\u03b5\u03c2 \u03c0\u03c1\u03bf\u03b4\u03b9\u03b1\u03b3\u03c1\u03b1\u03c6\u03ad\u03c2 ZTE/Cosmote): \u03b3\u03b9\u03b1 RSRP/RSRQ **\u03bc\u03b5\u03b3\u03b1\u03bb\u03cd\u03c4\u03b5\u03c1\u03b7 \u03c4\u03b9\u03bc\u03ae = \u03ba\u03b1\u03bb\u03cd\u03c4\u03b5\u03c1\u03bf** (\u03c4\u03bf \u221295 \u03b5\u03af\u03bd\u03b1\u03b9 \u03ba\u03b1\u03bb\u03cd\u03c4\u03b5\u03c1\u03bf \u03b1\u03c0\u03cc \u03c4\u03bf \u2212115). \u03a4\u03b1 \u03c7\u03c1\u03ce\u03bc\u03b1\u03c4\u03b1 \u03b5\u03c6\u03b1\u03c1\u03bc\u03cc\u03b6\u03bf\u03bd\u03c4\u03b1\u03b9 \u03ba\u03b1\u03b9 \u03c3\u03c4\u03b9\u03c2 \u03b3\u03c1\u03b1\u03bc\u03bc\u03ad\u03c2 \u03c4\u03c9\u03bd \u03b4\u03b9\u03b1\u03b3\u03c1\u03b1\u03bc\u03bc\u03ac\u03c4\u03c9\u03bd \u03bc\u03b5 \u03b4\u03b9\u03b1\u03ba\u03b5\u03ba\u03bf\u03bc\u03bc\u03ad\u03bd\u03b5\u03c2 \u03b3\u03c1\u03b1\u03bc\u03bc\u03ad\u03c2/\u03b6\u03ce\u03bd\u03b5\u03c2 \u03bf\u03c1\u03af\u03c9\u03bd.",
+        "mode": "markdown"
+      }
+    },
+    {
+      "id": 28,
+      "title": "Latency / Speedtest / \u03a3\u03c6\u03ac\u03bb\u03bc\u03b1\u03c4\u03b1",
+      "type": "text",
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "options": {
+        "content": "| \u039c\u03b5\u03c4\u03c1\u03b9\u03ba\u03ae | \ud83d\udfe2 \u039a\u03b1\u03bb\u03cc | \ud83d\udfe1 \u039c\u03ad\u03c4\u03c1\u03b9\u03bf | \ud83d\udfe0 \u0391\u03b4\u03cd\u03bd\u03b1\u03bc\u03bf | \ud83d\udd34 \u039a\u03b1\u03ba\u03cc |\n|---|---|---|---|---|\n| Gateway RTT (192.168.1.1) | < 5 ms | 5\u201320 ms | 20\u2013100 ms | \u2265 100 ms |\n| Internet RTT (1.1.1.1 / 8.8.8.8) | < 40 ms | 40\u2013120 ms | 120\u2013300 ms | \u2265 300 ms |\n| Speedtest Ping | < 30 ms | 30\u201380 ms | 80\u2013150 ms | \u2265 150 ms |\n| Speedtest Jitter | < 10 ms | 10\u201330 ms | 30\u201360 ms | \u2265 60 ms |\n| Speedtest Download | \u2265 50 Mbps | 20\u201350 Mbps | 5\u201320 Mbps | < 5 Mbps |\n| Speedtest Upload | \u2265 10 Mbps | 5\u201310 Mbps | 1\u20135 Mbps | < 1 Mbps |\n| Throughput RX / TX | \u2265 10 / \u2265 2 Mbps | 1\u201310 / 0.2\u20132 Mbps | 0.1\u20131 / 0.02\u20130.2 Mbps | < 0.1 / < 0.02 Mbps |\n| API errors \u03b1\u03bd\u03ac 5 min | 0 | 1\u20132 | 3\u20139 | \u2265 10 |\n| Scrape age | < 15 s | \u2014 | 15\u201360 s | > 60 s |\n\n\u0393\u03b9\u03b1 latency/jitter/errors **\u03bc\u03b9\u03ba\u03c1\u03cc\u03c4\u03b5\u03c1\u03b7 \u03c4\u03b9\u03bc\u03ae = \u03ba\u03b1\u03bb\u03cd\u03c4\u03b5\u03c1\u03bf**\u00b7 \u03b3\u03b9\u03b1 throughput/speedtest **\u03bc\u03b5\u03b3\u03b1\u03bb\u03cd\u03c4\u03b5\u03c1\u03b7 = \u03ba\u03b1\u03bb\u03cd\u03c4\u03b5\u03c1\u03bf**. \u03a4\u03b1 \u03cc\u03c1\u03b9\u03b1 \u03c4\u03b1\u03c7\u03cd\u03c4\u03b7\u03c4\u03b1\u03c2 \u03b5\u03af\u03bd\u03b1\u03b9 \u03b5\u03bd\u03b4\u03b5\u03b9\u03ba\u03c4\u03b9\u03ba\u03ac \u03b3\u03b9\u03b1 \u03bf\u03b9\u03ba\u03b9\u03b1\u03ba\u03ae 5G \u03b3\u03c1\u03b1\u03bc\u03bc\u03ae (\u03c0\u03c1\u03bf\u03c3\u03b1\u03c1\u03bc\u03cc\u03c3\u03c4\u03b5 \u03c4\u03b1 \u03c3\u03c4\u03bf \u03c0\u03b1\u03ba\u03ad\u03c4\u03bf \u03c3\u03b1\u03c2). \u03a4\u03bf \u03c7\u03c1\u03ce\u03bc\u03b1 \u03ba\u03ac\u03b8\u03b5 \u03c3\u03b5\u03b9\u03c1\u03ac\u03c2 \u03b1\u03ba\u03bf\u03bb\u03bf\u03c5\u03b8\u03b5\u03af \u03c4\u03b7 \u03b4\u03b9\u03ba\u03ae \u03c4\u03b7\u03c2 \u03ba\u03bb\u03af\u03bc\u03b1\u03ba\u03b1 \u03cc\u03c4\u03b1\u03bd \u03b4\u03cd\u03bf \u03bc\u03b5\u03c4\u03c1\u03b9\u03ba\u03ad\u03c2 \u03bc\u03bf\u03b9\u03c1\u03ac\u03b6\u03bf\u03bd\u03c4\u03b1\u03b9 \u03c4\u03bf \u03af\u03b4\u03b9\u03bf \u03b4\u03b9\u03ac\u03b3\u03c1\u03b1\u03bc\u03bc\u03b1.",
+        "mode": "markdown"
+      }
+    },
+    {
+      "id": 1,
+      "title": "A \u2014 Signal Quality (5G NR & LTE)",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 10
+      },
+      "collapsed": false,
+      "panels": []
+    },
+    {
       "id": 2,
-      "title": "5G NR RSRP (dBm)",
+      "title": "5G NR RSRP (dBm) \u00b7 \u03ba\u03b1\u03bb\u03cc \u2265 -95",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -52,7 +95,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 1
+        "y": 11
       },
       "targets": [
         {
@@ -71,9 +114,36 @@
             "drawStyle": "line",
             "fillOpacity": 10,
             "lineWidth": 2,
-            "showPoints": "never"
+            "showPoints": "never",
+            "thresholdsStyle": {
+              "mode": "dashed+area"
+            }
           },
-          "unit": "dbm"
+          "unit": "dbm",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": -115
+              },
+              {
+                "color": "yellow",
+                "value": -105
+              },
+              {
+                "color": "green",
+                "value": -95
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -89,11 +159,11 @@
           "mode": "multi"
         }
       },
-      "description": "Z5g_rsrp from the router; weaker than -110 dBm indicates marginal coverage."
+      "description": "\u03a7\u03c1\u03c9\u03bc\u03b1\u03c4\u03b9\u03c3\u03bc\u03cc\u03c2 & \u03cc\u03c1\u03b9\u03b1 (dBm): \ud83d\udfe2 \u039a\u03b1\u03bb\u03cc \u2265 -95 \u00b7 \ud83d\udfe1 \u039c\u03ad\u03c4\u03c1\u03b9\u03bf -105\u2026\u221295 \u00b7 \ud83d\udfe0 \u0391\u03b4\u03cd\u03bd\u03b1\u03bc\u03bf -115\u2026\u2212105 \u00b7 \ud83d\udd34 \u039a\u03b1\u03ba\u03cc < -115. \u03a0.\u03c7. -112 dBm = \u0391\u03b4\u03cd\u03bd\u03b1\u03bc\u03bf (\u03c0\u03bf\u03c1\u03c4\u03bf\u03ba\u03b1\u03bb\u03af)."
     },
     {
       "id": 3,
-      "title": "5G NR RSRQ & SINR (dB)",
+      "title": "5G NR RSRQ & SINR (dB) \u00b7 \u03ba\u03b1\u03bb\u03cc \u2265 -10 / \u2265 10",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -103,7 +173,7 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 1
+        "y": 11
       },
       "targets": [
         {
@@ -131,11 +201,77 @@
             "drawStyle": "line",
             "fillOpacity": 10,
             "lineWidth": 2,
-            "showPoints": "never"
+            "showPoints": "never",
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
           },
-          "unit": "db"
+          "unit": "db",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": -20
+              },
+              {
+                "color": "yellow",
+                "value": -15
+              },
+              {
+                "color": "green",
+                "value": -10
+              }
+            ]
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": -5
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 0
+                    },
+                    {
+                      "color": "green",
+                      "value": 10
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.thresholdsStyle",
+                "value": {
+                  "mode": "off"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -148,11 +284,12 @@
         "tooltip": {
           "mode": "multi"
         }
-      }
+      },
+      "description": "5G RSRQ (dB): \ud83d\udfe2 \u2265 -10 \u00b7 \ud83d\udfe1 -15\u2026-10 \u00b7 \ud83d\udfe0 -20\u2026-15 \u00b7 \ud83d\udd34 < -20. 5G SINR (dB): \ud83d\udfe2 \u2265 10 \u00b7 \ud83d\udfe1 0\u202610 \u00b7 \ud83d\udfe0 -5\u20260 \u00b7 \ud83d\udd34 < -5. \u039f\u03b9 \u03b3\u03c1\u03b1\u03bc\u03bc\u03ad\u03c2 \u03bf\u03c1\u03af\u03c9\u03bd \u03b1\u03c6\u03bf\u03c1\u03bf\u03cd\u03bd \u03c4\u03bf RSRQ\u00b7 \u03c4\u03bf SINR \u03c7\u03c1\u03c9\u03bc\u03b1\u03c4\u03af\u03b6\u03b5\u03c4\u03b1\u03b9 \u03bc\u03b5 \u03c4\u03b1 \u03b4\u03b9\u03ba\u03ac \u03c4\u03bf\u03c5 \u03cc\u03c1\u03b9\u03b1."
     },
     {
       "id": 4,
-      "title": "LTE RSRP / RSRQ / SNR",
+      "title": "LTE RSRP / RSRQ / SNR \u00b7 \u03ba\u03b1\u03bb\u03cc \u2265 -95 / \u2265 -10 / \u2265 10",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -162,7 +299,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 1
+        "y": 11
       },
       "targets": [
         {
@@ -199,11 +336,115 @@
             "drawStyle": "line",
             "fillOpacity": 10,
             "lineWidth": 2,
-            "showPoints": "never"
+            "showPoints": "never",
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
           },
-          "unit": "db"
+          "unit": "db",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": -115
+              },
+              {
+                "color": "yellow",
+                "value": -105
+              },
+              {
+                "color": "green",
+                "value": -95
+              }
+            ]
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": -20
+                    },
+                    {
+                      "color": "yellow",
+                      "value": -15
+                    },
+                    {
+                      "color": "green",
+                      "value": -10
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.thresholdsStyle",
+                "value": {
+                  "mode": "off"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 0
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 3
+                    },
+                    {
+                      "color": "green",
+                      "value": 10
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.thresholdsStyle",
+                "value": {
+                  "mode": "off"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -216,11 +457,12 @@
         "tooltip": {
           "mode": "multi"
         }
-      }
+      },
+      "description": "LTE RSRP (dBm): \ud83d\udfe2 \u2265 -95 \u00b7 \ud83d\udfe1 -105\u2026-95 \u00b7 \ud83d\udfe0 -115\u2026-105 \u00b7 \ud83d\udd34 < -115. LTE RSRQ (dB): \ud83d\udfe2 \u2265 -10 \u00b7 \ud83d\udfe1 -15\u2026-10 \u00b7 \ud83d\udfe0 -20\u2026-15 \u00b7 \ud83d\udd34 < -20. LTE SNR (dB): \ud83d\udfe2 \u2265 10 \u00b7 \ud83d\udfe1 3\u202610 \u00b7 \ud83d\udfe0 0\u20263 \u00b7 \ud83d\udd34 < 0. \u039f\u03b9 \u03b3\u03c1\u03b1\u03bc\u03bc\u03ad\u03c2 \u03bf\u03c1\u03af\u03c9\u03bd \u03b1\u03c6\u03bf\u03c1\u03bf\u03cd\u03bd \u03c4\u03bf RSRP\u00b7 \u03bf\u03b9 \u03c5\u03c0\u03cc\u03bb\u03bf\u03b9\u03c0\u03b5\u03c2 \u03c3\u03b5\u03b9\u03c1\u03ad\u03c2 \u03c7\u03c1\u03c9\u03bc\u03b1\u03c4\u03af\u03b6\u03bf\u03bd\u03c4\u03b1\u03b9 \u03bc\u03b5 \u03c4\u03b1 \u03b4\u03b9\u03ba\u03ac \u03c4\u03bf\u03c5\u03c2 \u03cc\u03c1\u03b9\u03b1."
     },
     {
       "id": 5,
-      "title": "Router Signal Bar (0\u20135)",
+      "title": "Router Signal Bar (0\u20135) \u00b7 \u03ba\u03b1\u03bb\u03cc \u2265 4",
       "type": "stat",
       "datasource": {
         "type": "prometheus",
@@ -230,7 +472,7 @@
         "h": 4,
         "w": 4,
         "x": 0,
-        "y": 9
+        "y": 19
       },
       "targets": [
         {
@@ -264,10 +506,17 @@
                 "value": 2
               },
               {
+                "color": "yellow",
+                "value": 3
+              },
+              {
                 "color": "green",
                 "value": 4
               }
             ]
+          },
+          "color": {
+            "mode": "thresholds"
           }
         },
         "overrides": []
@@ -275,7 +524,8 @@
       "options": {
         "colorMode": "background",
         "graphMode": "area"
-      }
+      },
+      "description": "\u039c\u03c0\u03ac\u03c1\u03b5\u03c2 \u03c3\u03ae\u03bc\u03b1\u03c4\u03bf\u03c2 router (0\u20135): \ud83d\udfe2 \u039a\u03b1\u03bb\u03cc \u2265 4 \u00b7 \ud83d\udfe1 \u039c\u03ad\u03c4\u03c1\u03b9\u03bf 3 \u00b7 \ud83d\udfe0 \u0391\u03b4\u03cd\u03bd\u03b1\u03bc\u03bf 2 \u00b7 \ud83d\udd34 \u039a\u03b1\u03ba\u03cc 0\u20131."
     },
     {
       "id": 6,
@@ -289,7 +539,7 @@
         "h": 4,
         "w": 4,
         "x": 4,
-        "y": 9
+        "y": 19
       },
       "targets": [
         {
@@ -323,6 +573,9 @@
                 "value": 1
               }
             ]
+          },
+          "color": {
+            "mode": "thresholds"
           }
         },
         "overrides": []
@@ -330,7 +583,8 @@
       "options": {
         "colorMode": "background",
         "graphMode": "none"
-      }
+      },
+      "description": "\ud83d\udfe2 1 = exporter & router \u03b1\u03c0\u03bf\u03ba\u03c1\u03af\u03bd\u03bf\u03bd\u03c4\u03b1\u03b9 \u00b7 \ud83d\udd34 0 = \u03b1\u03c0\u03bf\u03c4\u03c5\u03c7\u03af\u03b1 \u03c3\u03c5\u03bb\u03bb\u03bf\u03b3\u03ae\u03c2."
     },
     {
       "id": 7,
@@ -344,7 +598,7 @@
         "h": 4,
         "w": 8,
         "x": 8,
-        "y": 9
+        "y": 19
       },
       "targets": [
         {
@@ -382,6 +636,9 @@
                 "value": 60
               }
             ]
+          },
+          "color": {
+            "mode": "thresholds"
           }
         },
         "overrides": []
@@ -397,7 +654,8 @@
         "tooltip": {
           "mode": "multi"
         }
-      }
+      },
+      "description": "\u0394\u03b5\u03c5\u03c4\u03b5\u03c1\u03cc\u03bb\u03b5\u03c0\u03c4\u03b1 \u03b1\u03c0\u03cc \u03c4\u03b7\u03bd \u03c4\u03b5\u03bb\u03b5\u03c5\u03c4\u03b1\u03af\u03b1 \u03b5\u03c0\u03b9\u03c4\u03c5\u03c7\u03ae \u03c3\u03c5\u03bb\u03bb\u03bf\u03b3\u03ae: \ud83d\udfe2 < 15 \u00b7 \ud83d\udfe0 15\u201360 \u00b7 \ud83d\udd34 > 60."
     },
     {
       "id": 8,
@@ -411,7 +669,7 @@
         "h": 4,
         "w": 8,
         "x": 16,
-        "y": 9
+        "y": 19
       },
       "targets": [
         {
@@ -439,11 +697,77 @@
             "drawStyle": "line",
             "fillOpacity": 10,
             "lineWidth": 2,
-            "showPoints": "never"
+            "showPoints": "never",
+            "thresholdsStyle": {
+              "mode": "off"
+            }
           },
-          "unit": "short"
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 200
+              },
+              {
+                "color": "orange",
+                "value": 500
+              },
+              {
+                "color": "red",
+                "value": 2000
+              }
+            ]
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 1
+                    },
+                    {
+                      "color": "orange",
+                      "value": 3
+                    },
+                    {
+                      "color": "red",
+                      "value": 10
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.thresholdsStyle",
+                "value": {
+                  "mode": "off"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -456,7 +780,8 @@
         "tooltip": {
           "mode": "multi"
         }
-      }
+      },
+      "description": "Errors / 5m: \ud83d\udfe2 0 \u00b7 \ud83d\udfe1 1\u20132 \u00b7 \ud83d\udfe0 3\u20139 \u00b7 \ud83d\udd34 \u2265 10. Duration (ms): \ud83d\udfe2 < 200 \u00b7 \ud83d\udfe1 200\u2013500 \u00b7 \ud83d\udfe0 500\u20132000 \u00b7 \ud83d\udd34 \u2265 2000. \u039a\u03ac\u03b8\u03b5 \u03c3\u03b5\u03b9\u03c1\u03ac \u03c7\u03c1\u03c9\u03bc\u03b1\u03c4\u03af\u03b6\u03b5\u03c4\u03b1\u03b9 \u03bc\u03b5 \u03c4\u03b7 \u03b4\u03b9\u03ba\u03ae \u03c4\u03b7\u03c2 \u03ba\u03bb\u03af\u03bc\u03b1\u03ba\u03b1."
     },
     {
       "id": 9,
@@ -466,7 +791,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 13
+        "y": 23
       },
       "collapsed": false,
       "panels": []
@@ -483,7 +808,7 @@
         "h": 7,
         "w": 14,
         "x": 0,
-        "y": 14
+        "y": 24
       },
       "targets": [
         {
@@ -518,7 +843,7 @@
     },
     {
       "id": 11,
-      "title": "Signal Bar history",
+      "title": "Signal Bar history \u00b7 \u03ba\u03b1\u03bb\u03cc \u2265 4",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -528,7 +853,7 @@
         "h": 7,
         "w": 10,
         "x": 14,
-        "y": 14
+        "y": 24
       },
       "targets": [
         {
@@ -547,9 +872,36 @@
             "drawStyle": "line",
             "fillOpacity": 10,
             "lineWidth": 2,
-            "showPoints": "never"
+            "showPoints": "never",
+            "thresholdsStyle": {
+              "mode": "dashed+area"
+            }
           },
-          "unit": "none"
+          "unit": "none",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 2
+              },
+              {
+                "color": "yellow",
+                "value": 3
+              },
+              {
+                "color": "green",
+                "value": 4
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -564,7 +916,8 @@
         "tooltip": {
           "mode": "multi"
         }
-      }
+      },
+      "description": "\u039c\u03c0\u03ac\u03c1\u03b5\u03c2 \u03c3\u03ae\u03bc\u03b1\u03c4\u03bf\u03c2 router (0\u20135): \ud83d\udfe2 \u039a\u03b1\u03bb\u03cc \u2265 4 \u00b7 \ud83d\udfe1 \u039c\u03ad\u03c4\u03c1\u03b9\u03bf 3 \u00b7 \ud83d\udfe0 \u0391\u03b4\u03cd\u03bd\u03b1\u03bc\u03bf 2 \u00b7 \ud83d\udd34 \u039a\u03b1\u03ba\u03cc 0\u20131."
     },
     {
       "id": 12,
@@ -574,14 +927,14 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 21
+        "y": 31
       },
       "collapsed": false,
       "panels": []
     },
     {
       "id": 13,
-      "title": "Instantaneous Throughput (bits/s)",
+      "title": "Instantaneous Throughput (bps) \u00b7 \u03ba\u03b1\u03bb\u03cc RX \u2265 10 Mbps",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -591,7 +944,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 22
+        "y": 32
       },
       "targets": [
         {
@@ -619,11 +972,77 @@
             "drawStyle": "line",
             "fillOpacity": 10,
             "lineWidth": 2,
-            "showPoints": "never"
+            "showPoints": "never",
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
           },
-          "unit": "bps"
+          "unit": "bps",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 100000
+              },
+              {
+                "color": "yellow",
+                "value": 1000000
+              },
+              {
+                "color": "green",
+                "value": 10000000
+              }
+            ]
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 20000
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 200000
+                    },
+                    {
+                      "color": "green",
+                      "value": 2000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.thresholdsStyle",
+                "value": {
+                  "mode": "off"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -637,7 +1056,7 @@
           "mode": "multi"
         }
       },
-      "description": "Router realtime_*_thrpt values converted from bytes/s to bits/s (x8)."
+      "description": "\u0395\u03bd\u03b4\u03b5\u03b9\u03ba\u03c4\u03b9\u03ba\u03ac \u03cc\u03c1\u03b9\u03b1 \u03c4\u03b1\u03c7\u03cd\u03c4\u03b7\u03c4\u03b1\u03c2 (\u03cc\u03c7\u03b9 \u03c4\u03bf \u03cc\u03c1\u03b9\u03bf \u03c4\u03bf\u03c5 \u03c0\u03b1\u03ba\u03ad\u03c4\u03bf\u03c5 \u03c3\u03b1\u03c2): RX \ud83d\udfe2 \u2265 10 Mbps \u00b7 \ud83d\udfe1 1\u201310 Mbps \u00b7 \ud83d\udfe0 100 kbps\u20131 Mbps \u00b7 \ud83d\udd34 < 100 kbps. TX \ud83d\udfe2 \u2265 2 Mbps \u00b7 \ud83d\udfe1 200 kbps\u20132 Mbps \u00b7 \ud83d\udfe0 20\u2013200 kbps \u00b7 \ud83d\udd34 < 20 kbps."
     },
     {
       "id": 14,
@@ -651,7 +1070,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 22
+        "y": 32
       },
       "targets": [
         {
@@ -679,11 +1098,77 @@
             "drawStyle": "line",
             "fillOpacity": 10,
             "lineWidth": 2,
-            "showPoints": "never"
+            "showPoints": "never",
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
           },
-          "unit": "bps"
+          "unit": "bps",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 100000
+              },
+              {
+                "color": "yellow",
+                "value": 1000000
+              },
+              {
+                "color": "green",
+                "value": 10000000
+              }
+            ]
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 20000
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 200000
+                    },
+                    {
+                      "color": "green",
+                      "value": 2000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.thresholdsStyle",
+                "value": {
+                  "mode": "off"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -696,7 +1181,8 @@
         "tooltip": {
           "mode": "multi"
         }
-      }
+      },
+      "description": "\u038a\u03b4\u03b9\u03b1 \u03b5\u03bd\u03b4\u03b5\u03b9\u03ba\u03c4\u03b9\u03ba\u03ac \u03cc\u03c1\u03b9\u03b1 \u03bc\u03b5 \u03c4\u03bf \u03c3\u03c4\u03b9\u03b3\u03bc\u03b9\u03b1\u03af\u03bf throughput: RX \ud83d\udfe2 \u2265 10 Mbps \u00b7 \ud83d\udfe1 1\u201310 Mbps \u00b7 \ud83d\udfe0 100 kbps\u20131 Mbps \u00b7 \ud83d\udd34 < 100 kbps. TX \ud83d\udfe2 \u2265 2 Mbps \u00b7 \ud83d\udfe1 200 kbps\u20132 Mbps \u00b7 \ud83d\udfe0 20\u2013200 kbps \u00b7 \ud83d\udd34 < 20 kbps."
     },
     {
       "id": 15,
@@ -710,7 +1196,7 @@
         "h": 5,
         "w": 24,
         "x": 0,
-        "y": 30
+        "y": 40
       },
       "targets": [
         {
@@ -766,7 +1252,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 35
+        "y": 45
       },
       "collapsed": false,
       "panels": []
@@ -783,7 +1269,7 @@
         "h": 6,
         "w": 8,
         "x": 0,
-        "y": 36
+        "y": 46
       },
       "targets": [
         {
@@ -817,6 +1303,9 @@
                 "value": 1
               }
             ]
+          },
+          "color": {
+            "mode": "thresholds"
           }
         },
         "overrides": []
@@ -824,11 +1313,12 @@
       "options": {
         "colorMode": "background",
         "graphMode": "none"
-      }
+      },
+      "description": "\ud83d\udfe2 1 = \u03c0\u03c1\u03bf\u03c3\u03ad\u03b3\u03b3\u03b9\u03c3\u03b7 \u03b5\u03c0\u03b9\u03c4\u03c5\u03c7\u03ae\u03c2 \u00b7 \ud83d\udd34 0 = \u03b1\u03c0\u03ce\u03bb\u03b5\u03b9\u03b1 ICMP."
     },
     {
       "id": 18,
-      "title": "ICMP Round-Trip Latency (ms)",
+      "title": "ICMP Round-Trip Latency (ms) \u00b7 \u03ba\u03b1\u03bb\u03cc Internet < 40",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -838,7 +1328,7 @@
         "h": 6,
         "w": 16,
         "x": 8,
-        "y": 36
+        "y": 46
       },
       "targets": [
         {
@@ -857,11 +1347,77 @@
             "drawStyle": "line",
             "fillOpacity": 10,
             "lineWidth": 2,
-            "showPoints": "never"
+            "showPoints": "never",
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
           },
-          "unit": "ms"
+          "unit": "ms",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 40
+              },
+              {
+                "color": "orange",
+                "value": 120
+              },
+              {
+                "color": "red",
+                "value": 300
+              }
+            ]
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^gateway /"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 5
+                    },
+                    {
+                      "color": "orange",
+                      "value": 20
+                    },
+                    {
+                      "color": "red",
+                      "value": 100
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.thresholdsStyle",
+                "value": {
+                  "mode": "off"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -875,7 +1431,7 @@
           "mode": "multi"
         }
       },
-      "description": "Separates local gateway latency (192.168.1.1) from Internet latency (1.1.1.1, 8.8.8.8)."
+      "description": "Internet RTT (1.1.1.1, 8.8.8.8): \ud83d\udfe2 < 40 ms \u00b7 \ud83d\udfe1 40\u2013120 \u00b7 \ud83d\udfe0 120\u2013300 \u00b7 \ud83d\udd34 \u2265 300 ms. Gateway RTT (192.168.1.1): \ud83d\udfe2 < 5 ms \u00b7 \ud83d\udfe1 5\u201320 \u00b7 \ud83d\udfe0 20\u2013100 \u00b7 \ud83d\udd34 \u2265 100 ms."
     },
     {
       "id": 19,
@@ -889,7 +1445,7 @@
         "h": 6,
         "w": 24,
         "x": 0,
-        "y": 42
+        "y": 52
       },
       "targets": [
         {
@@ -908,11 +1464,77 @@
             "drawStyle": "line",
             "fillOpacity": 10,
             "lineWidth": 2,
-            "showPoints": "never"
+            "showPoints": "never",
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
           },
-          "unit": "ms"
+          "unit": "ms",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 50
+              },
+              {
+                "color": "orange",
+                "value": 150
+              },
+              {
+                "color": "red",
+                "value": 400
+              }
+            ]
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^gateway /"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 10
+                    },
+                    {
+                      "color": "orange",
+                      "value": 30
+                    },
+                    {
+                      "color": "red",
+                      "value": 150
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.thresholdsStyle",
+                "value": {
+                  "mode": "off"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -925,7 +1547,8 @@
         "tooltip": {
           "mode": "multi"
         }
-      }
+      },
+      "description": "\u03a3\u03c5\u03bd\u03bf\u03bb\u03b9\u03ba\u03cc\u03c2 \u03c7\u03c1\u03cc\u03bd\u03bf\u03c2 probe: Internet \ud83d\udfe2 < 50 ms \u00b7 \ud83d\udfe1 50\u2013150 \u00b7 \ud83d\udfe0 150\u2013400 \u00b7 \ud83d\udd34 \u2265 400 ms. Gateway \ud83d\udfe2 < 10 ms \u00b7 \ud83d\udfe1 10\u201330 \u00b7 \ud83d\udfe0 30\u2013150 \u00b7 \ud83d\udd34 \u2265 150 ms."
     },
     {
       "id": 20,
@@ -935,14 +1558,14 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 48
+        "y": 58
       },
       "collapsed": false,
       "panels": []
     },
     {
       "id": 21,
-      "title": "LibreSpeed Download / Upload (bits/s)",
+      "title": "LibreSpeed Download / Upload (bps) \u00b7 \u03ba\u03b1\u03bb\u03cc \u2265 50 / \u2265 10 Mbps",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -952,7 +1575,7 @@
         "h": 7,
         "w": 12,
         "x": 0,
-        "y": 49
+        "y": 59
       },
       "targets": [
         {
@@ -980,11 +1603,77 @@
             "drawStyle": "line",
             "fillOpacity": 10,
             "lineWidth": 2,
-            "showPoints": "never"
+            "showPoints": "never",
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
           },
-          "unit": "bps"
+          "unit": "bps",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 5000000
+              },
+              {
+                "color": "yellow",
+                "value": 20000000
+              },
+              {
+                "color": "green",
+                "value": 50000000
+              }
+            ]
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1000000
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 5000000
+                    },
+                    {
+                      "color": "green",
+                      "value": 10000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.thresholdsStyle",
+                "value": {
+                  "mode": "off"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -998,11 +1687,11 @@
           "mode": "multi"
         }
       },
-      "description": "Last successful test result; enabling SPEEDTEST_ENABLED generates real traffic on the 5G link."
+      "description": "Download: \ud83d\udfe2 \u2265 50 Mbps \u00b7 \ud83d\udfe1 20\u201350 \u00b7 \ud83d\udfe0 5\u201320 \u00b7 \ud83d\udd34 < 5 Mbps. Upload: \ud83d\udfe2 \u2265 10 Mbps \u00b7 \ud83d\udfe1 5\u201310 \u00b7 \ud83d\udfe0 1\u20135 \u00b7 \ud83d\udd34 < 1 Mbps. \u0395\u03bd\u03b4\u03b5\u03b9\u03ba\u03c4\u03b9\u03ba\u03ac \u03cc\u03c1\u03b9\u03b1, \u03b5\u03be\u03b1\u03c1\u03c4\u03ce\u03bd\u03c4\u03b1\u03b9 \u03b1\u03c0\u03cc \u03c4\u03bf \u03c0\u03b1\u03ba\u03ad\u03c4\u03bf \u03c3\u03b1\u03c2."
     },
     {
       "id": 22,
-      "title": "LibreSpeed Ping & Jitter (ms)",
+      "title": "LibreSpeed Ping & Jitter (ms) \u00b7 \u03ba\u03b1\u03bb\u03cc < 30 / < 10",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -1012,7 +1701,7 @@
         "h": 7,
         "w": 12,
         "x": 12,
-        "y": 49
+        "y": 59
       },
       "targets": [
         {
@@ -1040,11 +1729,77 @@
             "drawStyle": "line",
             "fillOpacity": 10,
             "lineWidth": 2,
-            "showPoints": "never"
+            "showPoints": "never",
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
           },
-          "unit": "ms"
+          "unit": "ms",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 30
+              },
+              {
+                "color": "orange",
+                "value": 80
+              },
+              {
+                "color": "red",
+                "value": 150
+              }
+            ]
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 10
+                    },
+                    {
+                      "color": "orange",
+                      "value": 30
+                    },
+                    {
+                      "color": "red",
+                      "value": 60
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.thresholdsStyle",
+                "value": {
+                  "mode": "off"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -1057,7 +1812,8 @@
         "tooltip": {
           "mode": "multi"
         }
-      }
+      },
+      "description": "Ping: \ud83d\udfe2 < 30 ms \u00b7 \ud83d\udfe1 30\u201380 \u00b7 \ud83d\udfe0 80\u2013150 \u00b7 \ud83d\udd34 \u2265 150 ms. Jitter: \ud83d\udfe2 < 10 ms \u00b7 \ud83d\udfe1 10\u201330 \u00b7 \ud83d\udfe0 30\u201360 \u00b7 \ud83d\udd34 \u2265 60 ms."
     },
     {
       "id": 23,
@@ -1071,7 +1827,7 @@
         "h": 4,
         "w": 8,
         "x": 0,
-        "y": 56
+        "y": 66
       },
       "targets": [
         {
@@ -1105,6 +1861,9 @@
                 "value": 1
               }
             ]
+          },
+          "color": {
+            "mode": "thresholds"
           }
         },
         "overrides": []
@@ -1112,7 +1871,8 @@
       "options": {
         "colorMode": "background",
         "graphMode": "none"
-      }
+      },
+      "description": "\ud83d\udfe2 1 = \u03c4\u03b5\u03bb\u03b5\u03c5\u03c4\u03b1\u03af\u03bf speedtest \u03b5\u03c0\u03b9\u03c4\u03c5\u03c7\u03ad\u03c2 \u00b7 \ud83d\udd34 0 = \u03b1\u03c0\u03bf\u03c4\u03c5\u03c7\u03af\u03b1."
     },
     {
       "id": 24,
@@ -1126,7 +1886,7 @@
         "h": 4,
         "w": 8,
         "x": 8,
-        "y": 56
+        "y": 66
       },
       "targets": [
         {
@@ -1147,7 +1907,31 @@
             "lineWidth": 2,
             "showPoints": "never"
           },
-          "unit": "s"
+          "unit": "s",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1200
+              },
+              {
+                "color": "orange",
+                "value": 1800
+              },
+              {
+                "color": "red",
+                "value": 3600
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -1162,7 +1946,8 @@
         "tooltip": {
           "mode": "multi"
         }
-      }
+      },
+      "description": "\u0394\u03b5\u03c5\u03c4\u03b5\u03c1\u03cc\u03bb\u03b5\u03c0\u03c4\u03b1 \u03b1\u03c0\u03cc \u03c4\u03b5\u03bb\u03b5\u03c5\u03c4\u03b1\u03af\u03bf \u03b5\u03c0\u03b9\u03c4\u03c5\u03c7\u03ad\u03c2 speedtest (\u03b4\u03b9\u03ac\u03c3\u03c4\u03b7\u03bc\u03b1 900 s): \ud83d\udfe2 < 1200 \u00b7 \ud83d\udfe1 1200\u20131800 \u00b7 \ud83d\udfe0 1800\u20133600 \u00b7 \ud83d\udd34 > 3600."
     },
     {
       "id": 25,
@@ -1176,7 +1961,7 @@
         "h": 4,
         "w": 8,
         "x": 16,
-        "y": 56
+        "y": 66
       },
       "targets": [
         {
@@ -1197,7 +1982,31 @@
             "lineWidth": 2,
             "showPoints": "never"
           },
-          "unit": "short"
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              },
+              {
+                "color": "orange",
+                "value": 3
+              },
+              {
+                "color": "red",
+                "value": 10
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -1212,7 +2021,8 @@
         "tooltip": {
           "mode": "multi"
         }
-      }
+      },
+      "description": "\u03a3\u03c5\u03bd\u03bf\u03bb\u03b9\u03ba\u03ac \u03bb\u03ac\u03b8\u03b7 speedtest: \ud83d\udfe2 0 \u00b7 \ud83d\udfe1 1\u20132 \u00b7 \ud83d\udfe0 3\u20139 \u00b7 \ud83d\udd34 \u2265 10."
     }
   ]
 }

@@ -14,7 +14,7 @@ All metrics are exposed by `zte-exporter` on `GET http://<host>:9802/metrics` (c
 | `zte_5g_sinr_db` | gauge | `Z5g_SINR` | dB | 5G NR SINR. Confirmed live value `-3.5`. |
 | `zte_signal_bar` | gauge | `signalbar` | 0–5 (router scale) | Confirmed live value `2`. |
 
-Interpretation (typical 5G NSA): RSRP > −95 dBm good, −95…−110 dBm moderate, < −110 dBm weak; SINR > 5 dB good, 0…5 dB moderate, < 0 dB poor. These are general guidelines, not router-specific thresholds.
+See [Dashboard reference thresholds](#dashboard-reference-thresholds) below for the exact color bands shown in Grafana (these are general RF guidelines, not router-vendor specifications).
 
 ## Connection information
 
@@ -63,6 +63,27 @@ Source fields: `network_type` (`ENDC`), `wan_active_band` (`LTE BAND 3`), `nr5g_
 | `speedtest_duration_seconds` | gauge | Duration of the last speedtest run. |
 | `speedtest_last_success_timestamp_seconds` | gauge | Unix timestamp of last success (`0` initially). |
 | `speedtest_runs_total`, `speedtest_errors_total` | counter | Successful / failed test counts. |
+
+## Dashboard reference thresholds
+
+The auto-provisioned Grafana dashboard (`grafana/dashboards/zte-5g-overview.json`) shows a **«Εύρη αναφοράς»** legend at the top and color-codes every chart with Grafana `fieldConfig.defaults.thresholds` (dashed lines / filled bands + series coloring). Panels that plot two metrics with different scales (e.g. RSRQ vs SINR, gateway vs Internet RTT) use per-series `fieldConfig.overrides` so each line follows its own bands.
+
+| Metric | 🟢 Good | 🟡 Moderate | 🟠 Weak | 🔴 Bad |
+|---|---|---|---|---|
+| 5G NR / LTE RSRP (dBm) | ≥ −95 | −105 … −95 | −115 … −105 | < −115 |
+| 5G NR / LTE RSRQ (dB) | ≥ −10 | −15 … −10 | −20 … −15 | < −20 |
+| 5G NR SINR (dB) | ≥ 10 | 0 … 10 | −5 … 0 | < −5 |
+| LTE SNR (dB) | ≥ 10 | 3 … 10 | 0 … 3 | < 0 |
+| Signal bar (0–5) | 4–5 | 3 | 2 | 0–1 |
+| Gateway RTT (`192.168.1.1`) | < 5 ms | 5–20 ms | 20–100 ms | ≥ 100 ms |
+| Internet RTT (`1.1.1.1`, `8.8.8.8`) | < 40 ms | 40–120 ms | 120–300 ms | ≥ 300 ms |
+| Speedtest Ping / Jitter | < 30 / < 10 ms | 30–80 / 10–30 ms | 80–150 / 30–60 ms | ≥ 150 / ≥ 60 ms |
+| Speedtest Download / Upload | ≥ 50 / ≥ 10 Mbps | 20–50 / 5–10 Mbps | 5–20 / 1–5 Mbps | < 5 / < 1 Mbps |
+| Throughput RX / TX | ≥ 10 / ≥ 2 Mbps | 1–10 / 0.2–2 Mbps | 0.1–1 / 0.02–0.2 Mbps | < 0.1 / < 0.02 Mbps |
+| API errors / 5 min | 0 | 1–2 | 3–9 | ≥ 10 |
+| Scrape age | < 15 s | — | 15–60 s | > 60 s |
+
+For RSRP/RSRQ **higher (closer to 0) is better**, so e.g. `-112 dBm` falls in the 🟠 Weak band and `-115 dBm` is on the border of 🔴 Bad. For latency, jitter and errors **lower is better**; for throughput and speedtest **higher is better**. Throughput/speedtest bands are indicative for a home 5G line, not your ISP's plan limit — edit `fieldConfig.defaults.thresholds` in `grafana/dashboards/zte-5g-overview.json` to match your subscription.
 
 ## Example PromQL
 
