@@ -121,8 +121,34 @@ All of the following are requested together by `getSignalStrength()` in `http://
 
 The firmware's own `getSignalStrength()` uses `getParams({nv:[...]})` → `multi_data=1` with ~43 fields in one request, and the timer polls ~65 fields in two grouped requests. `papatsonis/zte-advanced-router-panel-ng` chunks goform requests at 25 fields (`GF_CHUNK = 25`) as a conservative compatibility measure. Our collector will use grouped requests with a configurable chunk size (default 25) to stay well within backend limits while avoiding one HTTP request per metric.
 
+## Live authenticated observations (2026-12-28)
+
+With `ROUTER_PASSWORD` set in `.env`, the exporter logged in successfully (`result=0`/`4`) and returned real values for all confirmed fields. Sample snapshot from `/metrics` and Prometheus:
+
+| API field | Observed value | Exported metric |
+|---|---|---|
+| `network_type` | `ENDC` | `zte_connection_info{network_type="ENDC",...}` |
+| `wan_active_band` | `LTE BAND 3` | `zte_connection_info{lte_band="LTE BAND 3",...}` |
+| `nr5g_action_band` | `n1` | `zte_connection_info{nr_band="n1",...}` |
+| `nr5g_pci` | `2c3` (hex) | `zte_connection_info{nr_pci="2c3",...}` |
+| `wa_inner_version` | `BD_COSGRMC888A UltraV1.0.0B20` | `zte_connection_info{firmware_version="..."}` |
+| `lte_rsrp` | `-112` / `-114` dBm | `zte_lte_rsrp_dbm` |
+| `lte_rsrq` | `-14` dB | `zte_lte_rsrq_db` |
+| `lte_snr` | `2.0` dB | `zte_lte_snr_db` |
+| `Z5g_rsrp` | `-114` / `-115` dBm | `zte_5g_rsrp_dbm` |
+| `Z5g_rsrq` | `-17` dB | `zte_5g_rsrq_db` |
+| `Z5g_SINR` | `-3.5` / `-5.5` dB | `zte_5g_sinr_db` |
+| `signalbar` | `2` | `zte_signal_bar` |
+| `realtime_rx_bytes` | `7713084390` bytes | `zte_rx_bytes_total` |
+| `realtime_tx_bytes` | `476918368` bytes | `zte_tx_bytes_total` |
+| `realtime_rx_thrpt` | ~3199 bytes/s → 25 592 bps | `zte_rx_throughput_bps` |
+| `realtime_tx_thrpt` | ~8868 bytes/s → 70 944 bps | `zte_tx_throughput_bps` |
+
+Session behaviour: the router expires the admin session roughly every 5 minutes (`user_ip_addr`/`loginfo` become empty); the client detects this and re-authenticates automatically, so only brief single-sample gaps occur. Occasional 5s timeouts and connection resets were observed and logged as `zte_api_errors_total`, with automatic recovery on the next poll.
+
 ## Verification status
 
-- **Verified live:** the 12 fields in the first table (from the project specification), plus HTTP 200 behaviour, mandatory `Referer`/`X-Requested-With` headers, `LD` challenge retrieval with those headers, public `network_type="ENDC"` / `signalbar="2"` / `wa_inner_version`, and empty-field gating of all cellular/traffic fields without a session.
+- **Verified live (unauthenticated):** the 12 fields in the first table (from the project specification), HTTP 200 behaviour, mandatory `Referer`/`X-Requested-With` headers, `LD` challenge retrieval, and empty-field gating of cellular/traffic fields without a session.
+- **Verified live (authenticated):** login flow with the real password, all 12 confirmed signal/connection fields, and `realtime_{rx,tx}_{bytes,thrpt}` values. The bytes/s → bits/s conversion is inferred from the firmware's `js/util.js:getDisplayVolume` and yields plausible values, but has not been cross-checked side-by-side against the router web UI's displayed rate.
 - **Verified from firmware frontend JS:** the field names in the subsequent tables (B20 `js/service.js`, `js/util.js`, `js/adm/network_info.js`, `js/home.js`).
-- **Unverified:** login success with a real password, all authenticated field values, throughput units, CA payload formats, and candidate fields from other firmware variants. These require credentials and a real login session on the physical router; results will be recorded here when tested.
+- **Unverified:** CA secondary-carrier payload formats, monthly counters, and candidate fields from other firmware variants.

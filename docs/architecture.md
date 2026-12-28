@@ -40,13 +40,15 @@
 
 ## Network placement
 
-All services share a Docker bridge network `monitoring`. `ROUTER_HOST` defaults to `192.168.1.1` (LAN gateway). If the Docker bridge cannot reach the physical LAN on a given host (e.g. some WSL2 setups), use the provided override:
+All services share a Docker bridge network `monitoring`. `ROUTER_HOST` defaults to `192.168.1.1` (LAN gateway). On Docker Desktop (Windows/WSL2 and macOS) this bridge reaches the LAN router directly, which is the recommended configuration.
+
+The optional override `docker-compose.host-network.yml` is **native Linux only**, for hosts where the bridge cannot reach the router:
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.host-network.yml up -d --build
 ```
 
-This puts `zte-exporter` on the host network and adds `zte-exporter:host-gateway` to Prometheus so scraping continues to work without editing `prometheus/prometheus.yml`.
+It puts `zte-exporter` on the host network and adds `zte-exporter:host-gateway` to Prometheus. On Docker Desktop this fails: `network_mode: host` binds to the Docker Desktop VM namespace while `host-gateway` resolves to a different interface, causing Prometheus `connection refused` and empty `zte_*` panels.
 
 ## Latency separation
 

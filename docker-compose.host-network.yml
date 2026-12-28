@@ -1,9 +1,16 @@
-# Optional override for environments where the Docker bridge cannot reach the
-# physical router at ROUTER_HOST (common on some WSL2 / Windows setups).
+# Optional override — NATIVE LINUX ONLY.
 #
-# Usage: docker compose -f docker-compose.yml -f docker-compose.host-network.yml up -d --build
+# Usage (Linux host only):
+#   docker compose -f docker-compose.yml -f docker-compose.host-network.yml up -d --build
 #
-# Note: with network_mode: host, the exporter listens on the host's 9802 port
+# Use this ONLY if the Docker bridge cannot reach the physical router at
+# ROUTER_HOST. On Docker Desktop (Windows/WSL2 or macOS) DO NOT use this file:
+# `network_mode: host` binds to the Docker Desktop VM's own namespace, while
+# `host-gateway` resolves to a different address (e.g. 192.168.65.254 vs
+# 192.168.65.3), so Prometheus cannot scrape zte-exporter and all zte_* Grafana
+# panels stay empty. Use the default `docker compose up -d --build` instead.
+#
+# With network_mode: host, the exporter listens on the host's 9802 port
 # directly; `ports:` mappings are ignored by Docker.
 services:
   zte-exporter:

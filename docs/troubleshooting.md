@@ -11,10 +11,13 @@ docker compose logs --tail=100 zte-exporter
 - **`missing_challenge` / `LD` empty:** the router only returns `LD` when the required browser headers are present (`Referer`, `X-Requested-With`). The client sets these automatically; verify you are not proxying/stripping headers.
 - **`bad_credentials` (`result=3`):** `ROUTER_PASSWORD` in `.env` is wrong. Do not repeatedly attempt login — the router locks out after `MAX_LOGIN_COUNT=5` failures.
 - **`account_locked` (`result=5`):** wait for the lockout timer to expire (the router UI shows the remaining time), then retry once with the correct password.
-- **Router unreachable / timeout:** confirm `curl http://<ROUTER_HOST>/` works from the Docker host. If the container bridge cannot reach `192.168.1.1`, use the host-network override:
+- **Router unreachable / timeout:** confirm `curl http://<ROUTER_HOST>/` works from the Docker host. On **native Linux only**, if the bridge cannot reach `192.168.1.1`, use the host-network override:
   ```bash
   docker compose -f docker-compose.yml -f docker-compose.host-network.yml up -d --build
   ```
+  **Never use this override on Docker Desktop (Windows/WSL2 or macOS):** `network_mode: host` binds to the Docker VM namespace while `host-gateway` resolves elsewhere, so Prometheus cannot scrape `zte-exporter` (`connection refused`) and all `zte_*` panels stay empty. Instead, use the default bridge stack (`docker compose up -d --build`), which reaches the LAN router on this setup.
+
+- **All `zte_*` Grafana panels empty but other panels show data:** check the Prometheus target `zte-exporter:9802` at http://localhost:9090/targets. If it is `down` with `connection refused`, you are running the host-network override on Docker Desktop — switch back to `docker compose up -d --build` as above.
 - **All fields empty even after login:** the session may have been kicked by a web UI login; the client re-authenticates automatically on the next poll. If `user_ip_addr` and `loginfo` stay empty, see `docs/router-api-reference.md` and the optional live integration test.
 
 ## 2. Router web UI gets logged out / exporter keeps re-authenticating

@@ -24,7 +24,9 @@ docker compose up -d --build
 - Prometheus: http://localhost:9090
 - Exporter: http://localhost:9802/metrics and http://localhost:9802/health
 
-If the container cannot reach the router at `192.168.1.1` (common on some WSL2/Docker Desktop setups), use the host-network override:
+Use the default bridge stack (`docker compose up -d --build`) on **Docker Desktop (Windows/WSL2 or macOS)** — it reaches `192.168.1.1` directly here.
+
+**Do not use `docker-compose.host-network.yml` on Docker Desktop.** It is intended only for native Linux hosts where the bridge cannot reach the router: on Docker Desktop, `network_mode: host` binds to the Docker VM's namespace while `host-gateway` resolves to a different address, so Prometheus cannot scrape `zte-exporter` and all `zte_*` Grafana panels stay empty. Native Linux usage:
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.host-network.yml up -d --build
@@ -112,10 +114,11 @@ tests/                       unit tests with mocked HTTP + optional live integra
 - Unit tests: **36 passed, 2 skipped** (`.venv/bin/pytest -q`) covering authentication, grouped requests, error handling, metric conversion, collector recovery, HTTP endpoints, and speedtest logic.
 - Live local exporter (no credentials): `/health` returned HTTP 200 `{"status":"ok"}`; `/metrics` exposed `zte_signal_bar`, `zte_connection_info`, `zte_up`, `zte_scrape_duration_seconds`, `zte_last_successful_scrape_timestamp`, `zte_api_errors_total` with no fabricated signal values.
 - Docker image tags used in `docker-compose.yml` verified against Docker Hub tags.
-- **Full Docker Compose stack verified running:** all 5 containers healthy/up; all 6 Prometheus scrape targets `up`; ICMP probes succeed with separated gateway vs Internet latency (e.g. `192.168.1.1` ≈ 3.6 ms, `1.1.1.1` ≈ 31 ms, `8.8.8.8` ≈ 34 ms); Grafana auto-provisioned datasource `Prometheus` and dashboard `ZTE MC888A Ultra — Home 5G Monitoring`; bridge network reaches the router without the host-network override.
+- **Full Docker Compose stack verified running:** all 5 containers healthy/up; all 6 Prometheus scrape targets `up`; ICMP probes succeed with separated gateway vs Internet latency (e.g. `192.168.1.1` ≈ 3.3 ms, `1.1.1.1` ≈ 36 ms, `8.8.8.8` ≈ 43 ms); Grafana auto-provisioned datasource `Prometheus` and dashboard `ZTE MC888A Ultra — Home 5G Monitoring`; bridge network reaches the router without the host-network override.
+- **Live authenticated collection verified on the physical router:** login succeeds and Prometheus ingests real values (`zte_5g_rsrp_dbm`, `zte_5g_sinr_db`, `zte_lte_rsrp_dbm`, `zte_connection_info` with `network_type="ENDC"`, `lte_band="LTE BAND 3"`, `nr_band="n1"`, `nr_pci="2c3"`, `firmware_version="BD_COSGRMC888A UltraV1.0.0B20"`, traffic counters and throughput). The router expires the admin session roughly every 5 minutes; the exporter re-authenticates automatically.
 
-**Not yet verified (requires router password):**
-- **Authenticated login and authenticated field values** (including throughput units and CA payload formats) — requires `ROUTER_PASSWORD` in `.env` and running `tests/test_live_integration.py`. No password was guessed, brute-forced, or sent to any external service.
+**Not yet verified:**
+- Live authenticated values for CA secondary-carrier payloads and monthly counters (not exported as metrics). No password was guessed, brute-forced, or sent to any external service.
 
 ## Documentation
 
