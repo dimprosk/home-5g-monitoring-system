@@ -23,14 +23,14 @@ def test_build_command_contains_safety_flags():
     assert cmd[cmd.index("--duration") + 1] == "10"
 
 
-def test_run_speedtest_parses_json(monkeypatch):
-    payload = {"download": 50_000_000.0, "upload": 10_000_000.0, "ping": 12.3, "jitter": 1.5, "server": {"name": "Athens"}}
-    fake = SimpleNamespace(returncode=0, stdout=json.dumps(payload), stderr="")
+def test_run_speedtest_parses_json_array(monkeypatch):
+    report = {"download": 50.0, "upload": 10.0, "ping": 12.3, "jitter": 1.5, "server": {"name": "Athens"}}
+    fake = SimpleNamespace(returncode=0, stdout=json.dumps([report]), stderr="")
     monkeypatch.setattr(subprocess, "run", lambda *a, **kw: fake)
-    assert run_speedtest(["/bin/librespeed-cli"], timeout=30) == payload
+    assert run_speedtest(["/bin/librespeed-cli"], timeout=30) == report
 
 
-@pytest.mark.parametrize("returncode,stdout", [(1, ""), (0, "not json"), (0, "[]")])
+@pytest.mark.parametrize("returncode,stdout", [(1, ""), (0, "not json"), (0, "[]"), (0, "[1,2]"), (0, '"string"')])
 def test_run_speedtest_rejects_failures(monkeypatch, returncode, stdout):
     fake = SimpleNamespace(returncode=returncode, stdout=stdout, stderr="server unreachable")
     monkeypatch.setattr(subprocess, "run", lambda *a, **kw: fake)
@@ -47,7 +47,7 @@ def test_runner_preserves_last_values_on_failure(monkeypatch):
     def fake_run(command, timeout):
         calls["n"] += 1
         if calls["n"] == 1:
-            return {"download": 50e6, "upload": 10e6, "ping": 12.3, "jitter": 1.5, "server": {"name": "Athens"}}
+            return {"download": 50.0, "upload": 10.0, "ping": 12.3, "jitter": 1.5, "server": {"name": "Athens"}}
         raise RuntimeError("network down")
 
     monkeypatch.setattr("speedtest_exporter.main.run_speedtest", fake_run)

@@ -67,9 +67,11 @@ class SpeedtestMetrics(Collector):
         self._errors = 0.0
 
     def record_success(self, report: dict[str, Any], duration: float) -> None:
+        # librespeed-cli --json emits download/upload in Mbps (verified against
+        # upstream main.go), so convert to bits/s for Prometheus.
         metrics = {
-            "speedtest_download_bps": _finite_nonneg(report.get("download")),
-            "speedtest_upload_bps": _finite_nonneg(report.get("upload")),
+            "speedtest_download_bps": _mbps_to_bps(report.get("download")),
+            "speedtest_upload_bps": _mbps_to_bps(report.get("upload")),
             "speedtest_ping_ms": _finite_nonneg(report.get("ping")),
             "speedtest_jitter_ms": _finite_nonneg(report.get("jitter")),
         }
@@ -133,6 +135,11 @@ def _finite_nonneg(value: Any) -> float | None:
     return number
 
 
+def _mbps_to_bps(value: Any) -> float | None:
+    mbps = _finite_nonneg(value)
+    return None if mbps is None else mbps * 1_000_000.0
+
+
 def build_command(
     binary: str,
     interval: float,
@@ -170,8 +177,13 @@ def run_speedtest(command: list[str], timeout: float) -> dict[str, Any]:
         payload = json.loads(result.stdout)
     except json.JSONDecodeError as exc:
         raise RuntimeError("librespeed-cli returned invalid JSON") from exc
+    # librespeed-cli --json prints an array of reports (one per tested server).
+    if isinstance(payload, list):
+        if not payload or not isinstance(payload[0], dict):
+            raise RuntimeError("librespeed-cli JSON array contains no report object")
+        return payload[0]
     if not isinstance(payload, dict):
-        raise RuntimeError("librespeed-cli JSON is not an object")
+        raise RuntimeError("librespeed-cli JSON is not an object or array")
     return payload
 
 
@@ -205,8 +217,8 @@ class SpeedtestRunner:
         self.metrics.record_success(report, time.monotonic() - start)
         logger.info(
             "Speedtest succeeded: down=%.2f Mbps up=%.2f Mbps ping=%.1f ms",
-            report.get("download", 0) / 1e6,
-            report.get("upload", 0) / 1e6,
+            report.get("download", 0),
+            report.get("upload", 0),
             report.get("ping", 0),
         )
         return True

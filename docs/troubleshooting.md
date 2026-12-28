@@ -51,7 +51,7 @@ SPEEDTEST_ENABLED=true
 SPEEDTEST_INTERVAL=900
 ```
 
-then `docker compose up -d speedtest-exporter`. Note this generates real download/upload traffic on the 5G connection. Check `docker compose logs zte-speedtest-exporter` if `speedtest_up == 0`; `--no-icmp` is used by default to avoid container ICMP permission issues.
+then `docker compose up -d --build speedtest-exporter`. Note this generates real download/upload traffic on the 5G connection; the first run starts immediately after container startup and takes ~45 seconds (`SPEEDTEST_DURATION` per direction plus server selection), then repeats every `SPEEDTEST_INTERVAL` seconds. Check `docker logs zte-speedtest-exporter` if `speedtest_up == 0`; `--no-icmp` is used by default to avoid container ICMP permission issues.
 
 ## 6. Running tests locally
 

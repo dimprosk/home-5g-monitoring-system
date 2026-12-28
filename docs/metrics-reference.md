@@ -56,7 +56,7 @@ Source fields: `network_type` (`ENDC`), `wan_active_band` (`LTE BAND 3`), `nr5g_
 
 | Metric | Type | Description |
 |---|---|---|
-| `speedtest_download_bps`, `speedtest_upload_bps` | gauge | Last successful LibreSpeed download/upload in bits/s. Omitted before first success. |
+| `speedtest_download_bps`, `speedtest_upload_bps` | gauge | Last successful LibreSpeed download/upload in bits/s (`librespeed-cli --json` reports Mbps; the exporter multiplies by 1 000 000). Omitted before first success. |
 | `speedtest_ping_ms`, `speedtest_jitter_ms` | gauge | Last successful latency/jitter in ms. |
 | `speedtest_info` | gauge (`1`) | Labels: `server` (LibreSpeed server name). Omitted before first success. |
 | `speedtest_up` | gauge | `1` if the last speedtest succeeded, `0` otherwise. |
